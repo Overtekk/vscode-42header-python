@@ -30,7 +30,7 @@ const genericTemplate = `
 *                                                      :::      ::::::::    *
 *  $FILENAME__________________________________       :+:      :+:    :+:    *
 *                                                  +:+ +:+         +:+      *
-*  By: $AUTHOR________________________________   +#+  +:+       +#+         *
+*  By: $AUTHOR__________________________________ +#+  +:+       +#+         *
 *                                              +#+#+#+#+#+   +#+            *
 *  Created: $CREATEDAT_________ by $CREATEDBY_     #+#    #+#               *
 *  Updated: $UPDATEDAT_________ by $UPDATEDBY_     ###   ########.fr        *
@@ -57,6 +57,14 @@ const getTemplate = (languageId: string) => {
  */
 const pad = (value: string, width: number) =>
   value.concat(' '.repeat(width)).substr(0, width)
+
+/**
+ * Shorten a too long author but keep the closing '>'
+ */
+const fitAuthor = (value: string, width: number) =>
+  value.length > width && value.endsWith('>')
+    ? value.slice(0, width - 1) + '>'
+    : value
 
 /**
  * Stringify Date to correct format for header
@@ -109,7 +117,7 @@ const setFieldValue = (header: string, name: string, value: string) => {
   const [_, offset, field] = genericTemplate.match(fieldRegex(name))
 
   return header.substr(0, offset.length)
-    .concat(pad(value, field.length))
+    .concat(pad(fitAuthor(value, field.length), field.length))
     .concat(header.substr(offset.length + field.length))
 }
 
